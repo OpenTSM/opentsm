@@ -1,0 +1,34 @@
+[workspace]
+resolver = "3"
+members = ["."]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+authors = ["The OpenTSM Authors"]
+repository = "https://github.com/OpenTSM/opentsm"
+description = "no_std Rust traits, ABI types, and page/fence state machines for RISC-V CoVE TSMs"
+
+[package]
+name = "opentsm"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+description.workspace = true
+readme = "README.md"
+exclude = [
+    "*.dump",
+    "._*",
+    ".DS_Store",
+]
+keywords = ["riscv", "cove", "confidential-computing", "tsm", "no-std"]
+categories = ["embedded", "no-std", "hardware-support"]
+
+[features]
+# SUPD supervisor-domain enumeration (`abi::supd`), implemented by the RDSM rather than the TSM.
+supd = []
