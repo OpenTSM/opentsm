@@ -3,12 +3,19 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 pub mod args;
+pub mod attestation;
 pub mod eid;
 pub mod error;
 pub mod types;
 pub mod wire;
 
 pub use args::{FromArg, IntoArg};
+pub use attestation::{
+    ATTESTATION_CERTIFICATE_CBOR, ATTESTATION_CERTIFICATE_X509, AttestationCapabilities,
+    HashAlgorithm, MAX_INITIAL_MEASUREMENT_REGISTERS, MAX_MEASUREMENT_REGISTERS,
+    MAX_RUNTIME_MEASUREMENT_REGISTERS, MeasurementRegisterDescriptor, MeasurementType,
+    UNMAPPED_TCG_PCR,
+};
 pub use eid::{
     COVE_FID_END, EXT_COVG, EXT_COVH, EXT_COVI, EXT_SUPD, FID_MASK, RESERVED_MASK, SDID_MASK,
     SDID_SHIFT, covg, covh, covi,
