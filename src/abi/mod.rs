@@ -7,6 +7,7 @@ pub mod attestation;
 pub mod call;
 pub mod eid;
 pub mod error;
+pub mod guest;
 pub mod host;
 pub mod nacl;
 pub mod types;
@@ -25,6 +26,7 @@ pub use eid::{
     SDID_SHIFT, covg, covh, covi,
 };
 pub use error::{Error, Result, SbiRet};
+pub use guest::CoveGuestCall;
 pub use host::CoveHostCall;
 pub use types::{
     ConfidentialPhysAddr, GuestPhysAddr, HostPhysAddr, InterruptId, PAGE_SIZE_4K,
