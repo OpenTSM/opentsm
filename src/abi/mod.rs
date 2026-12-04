@@ -15,6 +15,8 @@
 //!   fixed-layout structures implementing [`Wire`] with field-level encoding,
 //!   zeroed padding, and compile-time size and offset assertions.
 //! * [`Error`], [`SbiRet`]: SBI result encoding.
+//! * `supd` (non-default `supd` feature): `ActiveDomains`, the RDSM-owned
+//!   supervisor-domain bitmap.
 //!
 //! # Example
 //!
@@ -41,6 +43,8 @@ pub mod guest;
 pub mod host;
 pub mod interrupt;
 pub mod nacl;
+#[cfg(feature = "supd")]
+pub mod supd;
 pub mod types;
 pub mod wire;
 
@@ -61,6 +65,8 @@ pub use error::{Error, Result, SbiRet};
 pub use guest::CoveGuestCall;
 pub use host::CoveHostCall;
 pub use interrupt::{CoveInterruptCall, TvmAiaParams};
+#[cfg(feature = "supd")]
+pub use supd::{ActiveDomains, FID_GET_ACTIVE_DOMAINS};
 pub use types::{
     ConfidentialPhysAddr, GuestPhysAddr, HostPhysAddr, InterruptId, PAGE_SIZE_4K,
     TSM_IMPL_UNASSIGNED, TSM_INFO_ALIGN, TVM_IDENTITY_SIZE, TVM_PAGE_DIRECTORY_ALIGN,
