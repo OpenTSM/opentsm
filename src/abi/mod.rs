@@ -6,6 +6,7 @@ pub mod args;
 pub mod attestation;
 pub mod eid;
 pub mod error;
+pub mod nacl;
 pub mod types;
 pub mod wire;
 
