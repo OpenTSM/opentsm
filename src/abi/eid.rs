@@ -8,8 +8,9 @@
 //! | `COVG` | `0x434F5647` | TVM guest to TSM |
 //!
 //! `a6` holds `[31:26] SDID | [25:16] reserved | [15:0] FID`.
-//! `decode()` requires SDID 0 (single-domain headers);
-//! selects another domain. The RDSM, not the TSM, implements `SUPD`.
+//! [`crate::abi::decode()`] requires SDID 0 (single-domain headers);
+//! [`crate::abi::decode_with_sdid()`] selects another domain. The RDSM, not
+//! the TSM, implements `SUPD`.
 
 /// Supervisor Domains Enumeration extension (`"SUPD"`).
 pub const EXT_SUPD: u64 = 0x5355_5044;

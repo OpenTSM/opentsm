@@ -1,10 +1,40 @@
-//! Wire-level ABI for RISC-V CoVE rev 0.7 (`f9ff6c63`).
+//! Wire-level ABI for RISC-V CoVE rev 0.7 (`f9ff6c63`), following
+//! `sbi_cove.adoc`. Wire types for host VMMs, guests, and TSMs speaking
+//! CoVE v0.7, with no policy, allocation or `unsafe`.
+//!
+//! This module is always compiled: depending on `opentsm` with
+//! `default-features = false` provides only `abi`, without the TSM framework.
+//!
+//! # Layers
+//!
+//! * [`CoveHostCall`], [`CoveGuestCall`], [`CoveInterruptCall`]: typed calls,
+//!   encoded and decoded through [`CoveCall`], [`decode()`], and
+//!   [`decode_with_sdid()`].
+//! * [`TsmInfo`], [`TvmCreateParams`], [`TsmShmemScratch`], [`TvmAiaParams`],
+//!   [`MeasurementRegisterDescriptor`], [`AttestationCapabilities`]:
+//!   fixed-layout structures implementing [`Wire`] with field-level encoding,
+//!   zeroed padding, and compile-time size and offset assertions.
+//! * [`Error`], [`SbiRet`]: SBI result encoding.
+//!
+//! # Example
+//!
+//! ```
+//! use opentsm::abi::{CoveCall, CoveCallSet, EXT_COVH, decode};
+//!
+//! let call = decode(EXT_COVH, 0, [0x1000, 48, 0, 0, 0, 0]).unwrap();
+//! match call {
+//!     CoveCallSet::Host(host) => assert_eq!(host.fid(), 0),
+//!     _ => unreachable!(),
+//! }
+//! ```
 
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
+
 pub mod args;
 pub mod attestation;
 pub mod call;
+pub mod decode;
 pub mod eid;
 pub mod error;
 pub mod guest;
@@ -22,6 +52,7 @@ pub use attestation::{
     UNMAPPED_TCG_PCR,
 };
 pub use call::CoveCall;
+pub use decode::{CallHeader, CoveCallSet, decode, decode_with_sdid};
 pub use eid::{
     COVE_FID_END, EXT_COVG, EXT_COVH, EXT_COVI, EXT_SUPD, FID_MASK, RESERVED_MASK, SDID_MASK,
     SDID_SHIFT, covg, covh, covi,
