@@ -9,6 +9,7 @@ pub mod eid;
 pub mod error;
 pub mod guest;
 pub mod host;
+pub mod interrupt;
 pub mod nacl;
 pub mod types;
 pub mod wire;
@@ -28,6 +29,7 @@ pub use eid::{
 pub use error::{Error, Result, SbiRet};
 pub use guest::CoveGuestCall;
 pub use host::CoveHostCall;
+pub use interrupt::{CoveInterruptCall, TvmAiaParams};
 pub use types::{
     ConfidentialPhysAddr, GuestPhysAddr, HostPhysAddr, InterruptId, PAGE_SIZE_4K,
     TSM_IMPL_UNASSIGNED, TSM_INFO_ALIGN, TVM_IDENTITY_SIZE, TVM_PAGE_DIRECTORY_ALIGN,
