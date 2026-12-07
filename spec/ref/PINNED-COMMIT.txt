@@ -1,0 +1,7 @@
+upstream=https://github.com/riscv-non-isa/riscv-ap-tee
+commit=f9ff6c63f27cdbcc15cc8d8d839bae2f01ef539f
+sbi_cove.adoc_sha256=4111c5c8d3aea42d6b8dfd91eeb21433c9f9f3dadd8eea4bea581960a66a7d7d
+refarch.adoc_sha256=707ad8c5779aefe62fd6f606896d81c0245503924c74bb567d58f9f442bae19d
+appendix_a.adoc_sha256=abb250e45eb9183199ba5ebb9dbfd2b15da6c60e71473afbc91177d872f637cf
+threatmodel.adoc_sha256=74a25663de250139551bd91919cf2d89df11e8d62852da6d6d13cec82bb5cec7
+license=CC-BY-4.0 (see LICENSE in this directory)

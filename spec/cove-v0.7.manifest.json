@@ -1,0 +1,3838 @@
+{
+  "schema_version": 1,
+  "spec": {
+    "repo": "riscv-non-isa/riscv-ap-tee",
+    "commit": "f9ff6c63f27cdbcc15cc8d8d839bae2f01ef539f",
+    "document": "src/sbi_cove.adoc",
+    "rev_number": "0.7",
+    "rev_date": "8/2024",
+    "sha256": "4111c5c8d3aea42d6b8dfd91eeb21433c9f9f3dadd8eea4bea581960a66a7d7d"
+  },
+  "abi": {
+    "a6_fid_bits": [
+      0,
+      15
+    ],
+    "a6_reserved_bits": [
+      16,
+      25
+    ],
+    "a6_sdid_bits": [
+      26,
+      31
+    ],
+    "cove_fid_range": [
+      0,
+      1023
+    ],
+    "cove_io_fid_range": [
+      1024,
+      1087
+    ]
+  },
+  "extensions": [
+    {
+      "name": "SUPD",
+      "eid": 1398100036,
+      "eid_hex": "0x53555044",
+      "title": "Supervisor Domains Enumeration Extension",
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          677,
+          677
+        ]
+      }
+    },
+    {
+      "name": "COVH",
+      "eid": 1129272904,
+      "eid_hex": "0x434F5648",
+      "title": "COVE Host Extension",
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          710,
+          710
+        ]
+      }
+    },
+    {
+      "name": "COVI",
+      "eid": 1129272905,
+      "eid_hex": "0x434F5649",
+      "title": "COVE Interrupt Extension",
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1672,
+          1672
+        ]
+      }
+    },
+    {
+      "name": "COVG",
+      "eid": 1129272903,
+      "eid_hex": "0x434F5647",
+      "title": "COVE Guest Extension",
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2016,
+          2016
+        ]
+      }
+    }
+  ],
+  "functions": [
+    {
+      "ext": "SUPD",
+      "eid_hex": "0x53555044",
+      "fid": 0,
+      "name": "sbi_supd_get_active_domains",
+      "title": "Enumerate active supervisor domains",
+      "prototype": "struct sbiret sbi_supd_get_active_domains(unsigned long active_domains);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "active_domains",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": "active_domains_bitmap",
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          684,
+          708
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 0,
+      "name": "sbi_covh_get_tsm_info",
+      "title": "COVE Host Get TSM Info",
+      "prototype": "struct sbiret sbi_covh_get_tsm_info(unsigned long tsm_info_address, unsigned long tsm_info_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tsm_info_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": 4,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tsm_info_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": "bytes_written",
+        "description": "*Returns* the number of bytes written to `tsm_info_address` on success."
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tsm_info_address` was invalid.",
+          "mentioned_idents": [
+            "tsm_info_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tsm_info_len` was insufficient.",
+          "mentioned_idents": [
+            "tsm_info_len"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          740,
+          882
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 1,
+      "name": "sbi_covh_convert_pages",
+      "title": "COVE Host Convert Pages",
+      "prototype": "struct sbiret sbi_covh_convert_pages(unsigned long base_page_address, unsigned long num_pages);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "base_page_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "num_pages",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`base_page_address` was invalid.",
+          "mentioned_idents": [
+            "base_page_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`num_pages` was invalid.",
+          "mentioned_idents": [
+            "num_pages"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          884,
+          913
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 2,
+      "name": "sbi_covh_reclaim_pages",
+      "title": "COVE Host Reclaim Pages",
+      "prototype": "struct sbiret sbi_covh_reclaim_pages(unsigned long base_page_address, unsigned long num_pages);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "base_page_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "num_pages",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`base_page_address` was invalid.",
+          "mentioned_idents": [
+            "base_page_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`num_pages` was invalid.",
+          "mentioned_idents": [
+            "num_pages"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          915,
+          938
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 3,
+      "name": "sbi_covh_global_fence",
+      "title": "COVE Host Initiate Global Fence",
+      "prototype": "struct sbiret sbi_covh_global_fence(void);",
+      "args": [],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_ALREADY_STARTED",
+          "short_name": "ALREADY_STARTED",
+          "description": "A fence operation is already in progress.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          940,
+          961
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 4,
+      "name": "sbi_covh_local_fence",
+      "title": "COVE Host Local Fence",
+      "prototype": "struct sbiret sbi_covh_local_fence(void);",
+      "args": [],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          963,
+          981
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 5,
+      "name": "sbi_covh_create_tvm",
+      "title": "COVE Host Create TVM",
+      "prototype": "struct sbiret sbi_covh_create_tvm(unsigned long tvm_create_params_addr, unsigned long tvm_create_params_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_create_params_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_create_params_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": "tvm_guest_id",
+        "description": "*Returns* the *`tvm_guest_id`* in sbiret.value on success. The *`tvm_guest_id`*"
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_create_params_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_create_params_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_create_params_len` was invalid.",
+          "mentioned_idents": [
+            "tvm_create_params_len"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          983,
+          1054
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 6,
+      "name": "sbi_covh_finalize_tvm",
+      "title": "COVE Host Finalize TVM",
+      "prototype": "struct sbiret sbi_covh_finalize_tvm(unsigned long tvm_guest_id, unsigned long entry_sepc, unsigned long entry_arg, unsigned long tvm_identity_addr);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "entry_sepc",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "entry_arg",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a3",
+          "name": "tvm_identity_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": 64,
+          "zero_allowed": true
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_identity_addr` was invalid, or the TVM wasn't in the `TVM_INITIALIZING` state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_identity_addr",
+            "TVM_INITIALIZING"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1056,
+          1119
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 7,
+      "name": "sbi_covh_promote_to_tvm",
+      "title": "COVE Host Promote to TVM",
+      "prototype": "struct sbiret sbi_covh_promote_to_tvm(unsigned long fdt_addr, unsigned long tap_addr, unsigned long entry_sepc, unsigned long tvm_identity_addr);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "fdt_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 8,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tap_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 8,
+          "zero_allowed": true
+        },
+        {
+          "reg": "a2",
+          "name": "entry_sepc",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a3",
+          "name": "tvm_identity_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": true
+        }
+      ],
+      "returns": {
+        "value": "tvm_guest_id",
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`fdt_addr` was invalid.",
+          "mentioned_idents": [
+            "fdt_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_AUTH",
+          "short_name": "AUTH",
+          "description": "Local attestation failed.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_OUT_OF_MEMORY",
+          "short_name": "OUT_OF_MEMORY",
+          "description": "Not enough confidential memory to store TVM.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1121,
+          1183
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 8,
+      "name": "sbi_covh_destroy_tvm",
+      "title": "COVE Host Destroy TVM",
+      "prototype": "struct sbiret sbi_covh_destroy_tvm(unsigned long tvm_guest_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` was invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1185,
+          1214
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 9,
+      "name": "sbi_covh_add_tvm_memory_region",
+      "title": "COVE Host Add TVM Memory Region",
+      "prototype": "struct sbiret sbi_covh_add_tvm_memory_region(unsigned long tvm_guest_id, unsigned long tvm_gpa_addr, unsigned long region_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_gpa_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "region_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_gpa_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_gpa_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `region_len` were invalid, or the TVM wasn't in the correct state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "region_len"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1216,
+          1245
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 10,
+      "name": "sbi_covh_add_tvm_page_table_pages",
+      "title": "COVE Host Add TVM Page Table Pages",
+      "prototype": "struct sbiret sbi_covh_add_tvm_page_table_pages(unsigned long tvm_guest_id, unsigned long base_page_address, unsigned long num_pages);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "base_page_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "num_pages",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`base_page_address` was invalid.",
+          "mentioned_idents": [
+            "base_page_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_OUT_OF_PTPAGES",
+          "short_name": "OUT_OF_PTPAGES",
+          "description": "The operation could not complete due to insufficient page table pages.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` was invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1247,
+          1274
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 11,
+      "name": "sbi_covh_add_tvm_measured_pages",
+      "title": "COVE Host Add TVM Measured Pages",
+      "prototype": "struct sbiret sbi_covh_add_tvm_measured_pages(unsigned long tvm_guest_id, unsigned long source_address, unsigned long dest_address, unsigned long tsm_page_type, unsigned long num_pages, unsigned long tvm_guest_gpa);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "source_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "dest_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a3",
+          "name": "tsm_page_type",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a4",
+          "name": "num_pages",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a5",
+          "name": "tvm_guest_gpa",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`source_address` was invalid, or `dest_address` was not in a confidential memory region, or `tvm_guest_gpa` was invalid.",
+          "mentioned_idents": [
+            "source_address",
+            "dest_address",
+            "tvm_guest_gpa"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id`, `tsm_page_type`, or `num_pages` were invalid, or the TVM wasn't in the `TVM_INITIALIZING` state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tsm_page_type",
+            "num_pages",
+            "TVM_INITIALIZING"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1276,
+          1321
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 12,
+      "name": "sbi_covh_add_tvm_zero_pages",
+      "title": "COVE Host Add TVM Zero Pages",
+      "prototype": "struct sbiret sbi_covh_add_tvm_zero_pages(unsigned long tvm_guest_id, unsigned long base_page_address, unsigned long tsm_page_type, unsigned long num_pages, unsigned long tvm_base_page_address);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "base_page_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "tsm_page_type",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a3",
+          "name": "num_pages",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a4",
+          "name": "tvm_base_page_address",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`base_page_address` or `tvm_base_page_address` were invalid.",
+          "mentioned_idents": [
+            "base_page_address",
+            "tvm_base_page_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id`, `tsm_page_type`, or `num_pages` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tsm_page_type",
+            "num_pages"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1323,
+          1356
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 13,
+      "name": "sbi_covh_add_tvm_shared_pages",
+      "title": "COVE Host Add TVM Shared Pages",
+      "prototype": "struct sbiret sbi_covh_add_tvm_shared_pages(unsigned long tvm_guest_id, unsigned long base_page_address, unsigned long tsm_page_type, unsigned long num_pages, unsigned long tvm_base_page_address);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "base_page_address",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "tsm_page_type",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a3",
+          "name": "num_pages",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a4",
+          "name": "tvm_base_page_address",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`base_page_address` or `tvm_base_page_address` were invalid.",
+          "mentioned_idents": [
+            "base_page_address",
+            "tvm_base_page_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id`, `tsm_page_type`, or `num_pages` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tsm_page_type",
+            "num_pages"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1358,
+          1392
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 14,
+      "name": "sbi_covh_create_tvm_vcpu",
+      "title": "COVE Host Create TVM vCPU",
+      "prototype": "struct sbiret sbi_covh_create_tvm_vcpu(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id, unsigned long tvm_state_page_addr);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "tvm_state_page_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_stage_page_address` was invalid.",
+          "mentioned_idents": [
+            "tvm_stage_page_address"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid, or the TVM wasn't in `TVM_INITIALIZING` state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id",
+            "TVM_INITIALIZING"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1394,
+          1420
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 15,
+      "name": "sbi_covh_run_tvm_vcpu",
+      "title": "COVE Host Run TVM vCPU",
+      "prototype": "struct sbiret sbi_covh_run_tvm_vcpu(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": "resumable_flag",
+        "description": "*Returns* SBI_SUCCESS in sbiret.value if the TVM exited with a resumable vCPU"
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The TVM exited, and sbiret.value contains 0 if the interrupt or exception is resumable. The host can examine `scause` to determine details.",
+          "mentioned_idents": [
+            "scause"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid, or the TVM wasn't in `TVM_RUNNABLE` state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id",
+            "TVM_RUNNABLE"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1422,
+          1542
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 16,
+      "name": "sbi_covh_tvm_fence",
+      "title": "COVE Host Initiate TVM Fence",
+      "prototype": "struct sbiret sbi_covh_tvm_fence(unsigned long tvm_guest_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_ALREADY_STARTED",
+          "short_name": "ALREADY_STARTED",
+          "description": "A fence operation is already in progress.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1544,
+          1569
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 17,
+      "name": "sbi_covh_tvm_invalidate_pages",
+      "title": "COVE Host TVM Invalidate Pages",
+      "prototype": "struct sbiret sbi_covh_tvm_invalidate_pages(unsigned long tvm_guest_id, unsigned long gpa, unsigned long length);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "gpa",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "length",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `length` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "length"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`gpa` was invalid.",
+          "mentioned_idents": [
+            "gpa"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1571,
+          1610
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 18,
+      "name": "sbi_covh_tvm_validate_pages",
+      "title": "COVE Host TVM Validate Pages",
+      "prototype": "struct sbiret sbi_covh_tvm_validate_pages(unsigned long tvm_guest_id, unsigned long gpa, unsigned long length);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "gpa",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "length",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `length` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "length"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`gpa` was invalid.",
+          "mentioned_idents": [
+            "gpa"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1612,
+          1642
+        ]
+      }
+    },
+    {
+      "ext": "COVH",
+      "eid_hex": "0x434F5648",
+      "fid": 19,
+      "name": "sbi_covh_tvm_remove_pages",
+      "title": "COVE Host TVM Remove Pages",
+      "prototype": "struct sbiret sbi_covh_tvm_remove_pages(unsigned long tvm_guest_id, unsigned long gpa, unsigned long length);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "gpa",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "length",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `length` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "length"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`gpa` was invalid.",
+          "mentioned_idents": [
+            "gpa"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1644,
+          1670
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 0,
+      "name": "sbi_covi_init_tvm_aia",
+      "title": "COVE Interrupt Init TVM AIA",
+      "prototype": "struct sbiret sbi_covi_init_tvm_aia(unsigned long tvm_guest_id, unsigned long tvm_aia_params_addr, unsigned long tvm_aia_params_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_aia_params_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "tvm_aia_params_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_aia_params_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_aia_params_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_aia_params_addr` was invalid, or the TVM wasn't in the `TVM_INITIALIZING` state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_aia_params_addr",
+            "TVM_INITIALIZING"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1678,
+          1743
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 1,
+      "name": "sbi_covi_set_tvm_aia_cpu_imsic_addr",
+      "title": "COVE Interrupt Set TVM AIA CPU IMSIC Addr",
+      "prototype": "struct sbiret sbi_covi_set_tvm_aia_cpu_imsic_addr(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id, unsigned long tvm_vcpu_imsic_gpa);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "tvm_vcpu_imsic_gpa",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_vcpu_imsic_gpa` was invalid.",
+          "mentioned_idents": [
+            "tvm_vcpu_imsic_gpa"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid, or the TVM wasn't in the `TVM_INITIALIZING` state.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id",
+            "TVM_INITIALIZING"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1745,
+          1775
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 2,
+      "name": "sbi_covi_convert_aia_imsic",
+      "title": "COVE Interrupt Convert AIA IMSIC",
+      "prototype": "struct sbiret sbi_covi_convert_aia_imsic(unsigned long imsic_page_addr);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "imsic_page_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`imsic_page_addr` was invalid.",
+          "mentioned_idents": [
+            "imsic_page_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1777,
+          1799
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 3,
+      "name": "sbi_covi_reclaim_tvm_aia_imsic",
+      "title": "COVE Interrupt Reclaim TVM AIA IMSIC",
+      "prototype": "struct sbiret sbi_covi_reclaim_tvm_aia_imsic(unsigned long imsic_page_addr);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "imsic_page_addr",
+          "c_type": "unsigned long",
+          "kind": "host_phys_addr",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`imsic_page_addr` was invalid.",
+          "mentioned_idents": [
+            "imsic_page_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "The memory is still assigned to a TVM.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1801,
+          1822
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 4,
+      "name": "sbi_covi_bind_aia_imsic",
+      "title": "COVE Interrupt Bind AIA IMSIC",
+      "prototype": "struct sbiret sbi_covi_bind_aia_imsic(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id, unsigned long imsic_mask);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "imsic_mask",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` or `imsic_mask` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id",
+            "imsic_mask"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1824,
+          1854
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 5,
+      "name": "sbi_covi_unbind_aia_imsic_begin",
+      "title": "COVE Interrupt Unbind AIA IMSIC Begin",
+      "prototype": "struct sbiret sbi_covi_unbind_aia_imsic_begin(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1856,
+          1880
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 6,
+      "name": "sbi_covi_unbind_aia_imsic_end",
+      "title": "COVE Interrupt Unbind AIA IMSIC End",
+      "prototype": "struct sbiret sbi_covi_unbind_aia_imsic_end(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1882,
+          1908
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 7,
+      "name": "sbi_covi_inject_tvm_cpu",
+      "title": "COVE Interrupt Inject TVM CPU",
+      "prototype": "struct sbiret sbi_covi_inject_tvm_cpu(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id unsigned long interrupt_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "interrupt_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` or `interrupt_id` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id",
+            "interrupt_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1910,
+          1937
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 8,
+      "name": "sbi_covi_rebind_aia_imsic_begin",
+      "title": "COVE Interrupt Rebind AIA IMSIC Begin",
+      "prototype": "struct sbiret sbi_covi_rebind_aia_imsic_begin(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id, unsigned long imsic_mask);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "imsic_mask",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` or `imsic_mask` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id",
+            "imsic_mask"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1939,
+          1966
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 9,
+      "name": "sbi_covi_rebind_aia_imsic_clone",
+      "title": "COVE Interrupt Rebind AIA IMSIC Clone",
+      "prototype": "struct sbiret sbi_covi_rebind_aia_imsic_clone(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1968,
+          1991
+        ]
+      }
+    },
+    {
+      "ext": "COVI",
+      "eid_hex": "0x434F5649",
+      "fid": 10,
+      "name": "sbi_covi_rebind_aia_imsic_end",
+      "title": "COVE Interrupt Rebind AIA IMSIC End",
+      "prototype": "struct sbiret sbi_covi_rebind_aia_imsic_end(unsigned long tvm_guest_id, unsigned long tvm_vcpu_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_guest_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "tvm_vcpu_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`tvm_guest_id` or `tvm_vcpu_id` were invalid.",
+          "mentioned_idents": [
+            "tvm_guest_id",
+            "tvm_vcpu_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": null,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1993,
+          2014
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 0,
+      "name": "sbi_covg_add_mmio_region",
+      "title": "COVE Guest Add MMIO Region",
+      "prototype": "struct sbiret sbi_covg_add_mmio_region(unsigned long tvm_gpa_addr, unsigned long region_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_gpa_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "region_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully. This implies an exit to the host and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_gpa_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_gpa_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2026,
+          2051
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 1,
+      "name": "sbi_covg_remove_mmio_region",
+      "title": "COVE Guest Remove MMIO Region",
+      "prototype": "struct sbiret sbi_covg_remove_mmio_region(unsigned long tvm_gpa_addr, unsigned long region_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_gpa_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "region_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully. This implies an exit to the host and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_gpa_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_gpa_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2053,
+          2078
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 2,
+      "name": "sbi_covg_share_memory_region",
+      "title": "COVE Guest Share Memory Region",
+      "prototype": "struct sbiret sbi_covg_share_memory_region(unsigned long tvm_gpa_addr, unsigned long region_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_gpa_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "region_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully. This implies an exit to the host, and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_gpa_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_gpa_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`region_len` was invalid, or the entire range does not map to a confidential region.",
+          "mentioned_idents": [
+            "region_len"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2080,
+          2128
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 3,
+      "name": "sbi_covg_unshare_memory_region",
+      "title": "COVE Guest Unshare Memory Region",
+      "prototype": "struct sbiret sbi_covg_unshare_memory_region(unsigned long tvm_gpa_addr, unsigned long region_len);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_gpa_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "region_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully. This implies an exit to the host, and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_gpa_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_gpa_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`region_len` was invalid, or the entire range doesn't span a `SHARED_MEMORY_REGION`",
+          "mentioned_idents": [
+            "region_len",
+            "SHARED_MEMORY_REGION"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2130,
+          2169
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 4,
+      "name": "sbi_covg_allow_external_interrupt",
+      "title": "COVE Guest Allow External Interrupt",
+      "prototype": "struct sbiret sbi_covg_allow_external_interrupt(unsigned long interrupt_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "interrupt_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully. This implies an exit to the host and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`interrupt_id` was invalid.",
+          "mentioned_idents": [
+            "interrupt_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2171,
+          2194
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 5,
+      "name": "sbi_covg_deny_external_interrupt",
+      "title": "COVE Guest Deny External Interrupt",
+      "prototype": "struct sbiret sbi_covg_deny_external_interrupt(unsigned long interrupt_id);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "interrupt_id",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation was completed successfully. This implies an exit to the host and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`interrupt_id` was invalid.",
+          "mentioned_idents": [
+            "interrupt_id"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2196,
+          2218
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 6,
+      "name": "sbi_covg_get_attcaps",
+      "title": "COVE Guest Get Attestation Capabilities",
+      "prototype": "struct sbiret sbi_covg_get_attcaps(unsigned long tvm_gpa_cap_addr, unsigned long caps_size);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "tvm_gpa_cap_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "caps_size",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully. This implies an exit to the host, and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`tvm_caps_addr` was invalid.",
+          "mentioned_idents": [
+            "tvm_caps_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`caps_size` was invalid, or the entire range doesn't span a `CONFIDENTIAL_MEMORY_REGION`",
+          "mentioned_idents": [
+            "caps_size",
+            "CONFIDENTIAL_MEMORY_REGION"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2220,
+          2334
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 7,
+      "name": "sbi_covg_extend_measurement",
+      "title": "COVE Guest Extend Measurement",
+      "prototype": "struct sbiret sbi_covg_extend_measurement(unsigned long msmt_buf_addr, unsigned long msmt_buf_len, unsigned long msmt_index);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "msmt_buf_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "msmt_buf_len",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "msmt_index",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully. This implies an exit to the host, and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`msmt_buf_addr` was invalid.",
+          "mentioned_idents": [
+            "msmt_buf_addr"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "The `msmt_index` value is invalid.",
+          "mentioned_idents": [
+            "msmt_index"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2336,
+          2371
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 8,
+      "name": "sbi_covg_get_evidence",
+      "title": "COVE Guest Get Evidence",
+      "prototype": "struct sbiret sbi_covg_get_evidence(unsigned long pub_key_addr, unsigned long pub_key_size, unsigned long challenge_data_addr, unsigned long cert_format, unsigned long cert_addr_out, unsigned long cert_size);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "pub_key_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "pub_key_size",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "challenge_data_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a3",
+          "name": "cert_format",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a4",
+          "name": "cert_addr_out",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a5",
+          "name": "cert_size",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully. This implies an exit to the host, and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "One of the addresses provided was invalid.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`pub_key_size`, `cert_size` or `cert_format` was invalid, or the entire range doesn't span a `CONFIDENTIAL_MEMORY_REGION`",
+          "mentioned_idents": [
+            "pub_key_size",
+            "cert_size",
+            "cert_format",
+            "CONFIDENTIAL_MEMORY_REGION"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_BUSY",
+          "short_name": "BUSY",
+          "description": "The attestation certificate could not be generated due to some resources being busy. The request may be retried.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2373,
+          2426
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 9,
+      "name": "sbi_covg_retrieve_secret",
+      "title": "COVE Guest Retrieve Secret",
+      "prototype": "struct sbiret sbi_covg_retrieve_secret(unsigned long buf_addr, unsigned long buf_size);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "buf_addr",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "buf_size",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": null,
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`buf_addr_out` is not a valid guest physical address or is not correctly aligned.",
+          "mentioned_idents": [
+            "buf_addr_out"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "The buffer's size is too small to store the secret or larger than the 4 KiB page.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_AUTH",
+          "short_name": "AUTH",
+          "description": "Local attestation failed.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": false,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2428,
+          2462
+        ]
+      }
+    },
+    {
+      "ext": "COVG",
+      "eid_hex": "0x434F5647",
+      "fid": 10,
+      "name": "sbi_covg_read_measurement",
+      "title": "COVE Guest Read Measurement",
+      "prototype": "struct sbiret sbi_covg_read_measurement(unsigned long msmt_buf_addr_out, unsigned long msmt_buf_size, unsigned long msmt_index);",
+      "args": [
+        {
+          "reg": "a0",
+          "name": "msmt_buf_addr_out",
+          "c_type": "unsigned long",
+          "kind": "guest_phys_addr",
+          "align": 4096,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a1",
+          "name": "msmt_buf_size",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        },
+        {
+          "reg": "a2",
+          "name": "msmt_index",
+          "c_type": "unsigned long",
+          "kind": "u64",
+          "align": null,
+          "zero_allowed": false
+        }
+      ],
+      "returns": {
+        "value": "bytes_written",
+        "description": ""
+      },
+      "errors": [
+        {
+          "symbol": "SBI_SUCCESS",
+          "short_name": "SUCCESS",
+          "description": "The operation completed successfully. This implies an exit to the host, and a subsequent resume of execution.",
+          "mentioned_idents": []
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_ADDRESS",
+          "short_name": "INVALID_ADDRESS",
+          "description": "`msmt_buf_addr_out` was invalid.",
+          "mentioned_idents": [
+            "msmt_buf_addr_out"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_INVALID_PARAM",
+          "short_name": "INVALID_PARAM",
+          "description": "`msmt_buf_size` was invalid, or the entire range doesn't span a `CONFIDENTIAL_MEMORY_REGION`",
+          "mentioned_idents": [
+            "msmt_buf_size",
+            "CONFIDENTIAL_MEMORY_REGION"
+          ]
+        },
+        {
+          "symbol": "SBI_ERR_FAILED",
+          "short_name": "FAILED",
+          "description": "The operation failed for unknown reasons.",
+          "mentioned_idents": []
+        }
+      ],
+      "implies_host_exit": true,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2464,
+          2496
+        ]
+      }
+    }
+  ],
+  "structs": [
+    {
+      "name": "nacl_shmem",
+      "rust_type": "nacl_shmem",
+      "size": 12288,
+      "align": 8,
+      "fields": [
+        {
+          "name": "scratch",
+          "c_type": "uint64_t",
+          "offset": 0,
+          "size": 2048,
+          "align": 8,
+          "array_len": 256
+        },
+        {
+          "name": "_reserved",
+          "c_type": "uint64_t",
+          "offset": 2048,
+          "size": 1920,
+          "align": 8,
+          "array_len": 240
+        },
+        {
+          "name": "dirty_bitmap",
+          "c_type": "uint64_t",
+          "offset": 3968,
+          "size": 128,
+          "align": 8,
+          "array_len": 16
+        },
+        {
+          "name": "csrs",
+          "c_type": "uint64_t",
+          "offset": 4096,
+          "size": 8192,
+          "align": 8,
+          "array_len": 1024
+        }
+      ],
+      "padding": [],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          218,
+          243
+        ]
+      }
+    },
+    {
+      "name": "tsm_shmem_scratch",
+      "rust_type": "TsmShmemScratch",
+      "size": 2048,
+      "align": 8,
+      "fields": [
+        {
+          "name": "guest_gprs",
+          "c_type": "uint64_t",
+          "offset": 0,
+          "size": 256,
+          "align": 8,
+          "array_len": 32
+        },
+        {
+          "name": "_reserved",
+          "c_type": "uint64_t",
+          "offset": 256,
+          "size": 1792,
+          "align": 8,
+          "array_len": 224
+        }
+      ],
+      "padding": [],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          245,
+          262
+        ]
+      }
+    },
+    {
+      "name": "tsm_info",
+      "rust_type": "TsmInfo",
+      "size": 48,
+      "align": 8,
+      "fields": [
+        {
+          "name": "tsm_state",
+          "c_type": "enum tsm_state",
+          "offset": 0,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "tsm_impl_id",
+          "c_type": "uint32_t",
+          "offset": 4,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "tsm_version",
+          "c_type": "uint32_t",
+          "offset": 8,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "tsm_capabilities",
+          "c_type": "uint64_t",
+          "offset": 16,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        },
+        {
+          "name": "tvm_state_pages",
+          "c_type": "unsigned long",
+          "offset": 24,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        },
+        {
+          "name": "tvm_max_vcpus",
+          "c_type": "uint64_t",
+          "offset": 32,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        },
+        {
+          "name": "tvm_vcpu_state_pages",
+          "c_type": "unsigned long",
+          "offset": 40,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        }
+      ],
+      "padding": [
+        {
+          "offset": 12,
+          "len": 4
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          781,
+          822
+        ]
+      }
+    },
+    {
+      "name": "tvm_create_params",
+      "rust_type": "TvmCreateParams",
+      "size": 16,
+      "align": 8,
+      "fields": [
+        {
+          "name": "tvm_page_directory_addr",
+          "c_type": "unsigned long",
+          "offset": 0,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        },
+        {
+          "name": "tvm_state_addr",
+          "c_type": "unsigned long",
+          "offset": 8,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        }
+      ],
+      "padding": [],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1005,
+          1018
+        ]
+      }
+    },
+    {
+      "name": "tvm_aia_params",
+      "rust_type": "TvmAiaParams",
+      "size": 32,
+      "align": 8,
+      "fields": [
+        {
+          "name": "imsic_base_addr",
+          "c_type": "unsigned long",
+          "offset": 0,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        },
+        {
+          "name": "group_index_bits",
+          "c_type": "uint32_t",
+          "offset": 8,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "group_index_shift",
+          "c_type": "uint32_t",
+          "offset": 12,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "hart_index_bits",
+          "c_type": "uint32_t",
+          "offset": 16,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "guest_index_bits",
+          "c_type": "uint32_t",
+          "offset": 20,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "guests_per_hart",
+          "c_type": "uint32_t",
+          "offset": 24,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        }
+      ],
+      "padding": [
+        {
+          "offset": 28,
+          "len": 4
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1697,
+          1727
+        ]
+      }
+    },
+    {
+      "name": "AttestationCapabilities",
+      "rust_type": "AttestationCapabilities",
+      "size": 336,
+      "align": 8,
+      "fields": [
+        {
+          "name": "tcb_svn",
+          "c_type": "uint64_t",
+          "offset": 0,
+          "size": 8,
+          "align": 8,
+          "array_len": null
+        },
+        {
+          "name": "hash_algorithm",
+          "c_type": "enum HashAlgorithm",
+          "offset": 8,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "certificate_formats",
+          "c_type": "uint32_t",
+          "offset": 12,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "initial_measurements",
+          "c_type": "uint8_t",
+          "offset": 16,
+          "size": 1,
+          "align": 1,
+          "array_len": null
+        },
+        {
+          "name": "runtime_measurements",
+          "c_type": "uint8_t",
+          "offset": 17,
+          "size": 1,
+          "align": 1,
+          "array_len": null
+        },
+        {
+          "name": "msmt_regs",
+          "c_type": "MeasurementRegisterDescriptor",
+          "offset": 20,
+          "size": 312,
+          "align": 4,
+          "array_len": 26
+        }
+      ],
+      "padding": [
+        {
+          "offset": 18,
+          "len": 2
+        },
+        {
+          "offset": 332,
+          "len": 4
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2265,
+          2286
+        ]
+      }
+    },
+    {
+      "name": "MeasurementRegisterDescriptor",
+      "rust_type": "MeasurementRegisterDescriptor",
+      "size": 12,
+      "align": 4,
+      "fields": [
+        {
+          "name": "hash_algorithm",
+          "c_type": "enum HashAlgorithm",
+          "offset": 0,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "measurement_type",
+          "c_type": "enum MeasurementType",
+          "offset": 4,
+          "size": 4,
+          "align": 4,
+          "array_len": null
+        },
+        {
+          "name": "tcg_pcr_index",
+          "c_type": "uint8_t",
+          "offset": 8,
+          "size": 1,
+          "align": 1,
+          "array_len": null
+        }
+      ],
+      "padding": [
+        {
+          "offset": 9,
+          "len": 3
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2298,
+          2316
+        ]
+      }
+    }
+  ],
+  "enums": [
+    {
+      "name": "tsm_page_type",
+      "variants": [
+        {
+          "name": "PAGE_4K",
+          "value": 0
+        },
+        {
+          "name": "PAGE_2MB",
+          "value": 1
+        },
+        {
+          "name": "PAGE_1GB",
+          "value": 2
+        },
+        {
+          "name": "PAGE_512GB",
+          "value": 3
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          717,
+          726
+        ]
+      }
+    },
+    {
+      "name": "tvm_state",
+      "variants": [
+        {
+          "name": "TVM_INITIALIZING",
+          "value": 0
+        },
+        {
+          "name": "TVM_RUNNABLE",
+          "value": 1
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          731,
+          736
+        ]
+      }
+    },
+    {
+      "name": "tsm_state",
+      "variants": [
+        {
+          "name": "TSM_NOT_LOADED",
+          "value": 0
+        },
+        {
+          "name": "TSM_LOADED",
+          "value": 1
+        },
+        {
+          "name": "TSM_READY",
+          "value": 2
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          771
+        ]
+      }
+    },
+    {
+      "name": "tvm_interrupt_exit",
+      "variants": [
+        {
+          "name": "USER_SOFT",
+          "value": 0
+        },
+        {
+          "name": "SUPERVISOR_SOFT",
+          "value": 1
+        },
+        {
+          "name": "VIRTUAL_SUPERVISOR_SOFT",
+          "value": 2
+        },
+        {
+          "name": "MACHINE_SOFT",
+          "value": 3
+        },
+        {
+          "name": "USER_TIMER",
+          "value": 4
+        },
+        {
+          "name": "SUPERVISOR_TIMER",
+          "value": 5
+        },
+        {
+          "name": "VIRTUAL_SUPERVISOR_TIMER",
+          "value": 6
+        },
+        {
+          "name": "MACHINE_TIMER",
+          "value": 7
+        },
+        {
+          "name": "USER_EXTERNAL",
+          "value": 8
+        },
+        {
+          "name": "SUPERVISOR_EXTERNAL",
+          "value": 9
+        },
+        {
+          "name": "VIRTUAL_SUPERVISOR_EXTERNAL",
+          "value": 10
+        },
+        {
+          "name": "MACHINE_EXTERNAL",
+          "value": 11
+        },
+        {
+          "name": "SUPERVISOR_GUEST_EXTERNAl",
+          "value": 12
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1465,
+          1480
+        ]
+      }
+    },
+    {
+      "name": "Exception",
+      "variants": [
+        {
+          "name": "INSTRUCTION_MISALIGNED",
+          "value": 0
+        },
+        {
+          "name": "INSTRUCTION_FAULT",
+          "value": 1
+        },
+        {
+          "name": "ILLEGAL_INSTRUCTION",
+          "value": 2
+        },
+        {
+          "name": "BREAKPOINT",
+          "value": 3
+        },
+        {
+          "name": "LOAD_MISALIGNED",
+          "value": 4
+        },
+        {
+          "name": "LOAD_FAULT",
+          "value": 5
+        },
+        {
+          "name": "STORE_MISALIGNED",
+          "value": 6
+        },
+        {
+          "name": "STORE_FAULT",
+          "value": 7
+        },
+        {
+          "name": "USER_ENVCALL",
+          "value": 8
+        },
+        {
+          "name": "SUPERVISOR_ENVCALL",
+          "value": 9
+        },
+        {
+          "name": "VIRTUAL_SUPERVISOR_ENV_CALL",
+          "value": 10
+        },
+        {
+          "name": "MACHINE_ENVCALL",
+          "value": 11
+        },
+        {
+          "name": "INSTRUCTION_PAGE_FAULT",
+          "value": 12
+        },
+        {
+          "name": "LOAD_PAGE_FAULT",
+          "value": 13
+        },
+        {
+          "name": "STORE_PAGE_FAULT",
+          "value": 15
+        },
+        {
+          "name": "GUEST_INSTRUCTION_PAGE_FAULT",
+          "value": 20
+        },
+        {
+          "name": "GUEST_LOAD_PAGE_FAULT",
+          "value": 21
+        },
+        {
+          "name": "VIRTUAL_INSTRUCTION",
+          "value": 22
+        },
+        {
+          "name": "GUEST_STORE_PAGE_FAULT",
+          "value": 23
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          1485,
+          1540
+        ]
+      }
+    },
+    {
+      "name": "HashAlgorithm",
+      "variants": [
+        {
+          "name": "Sha_384",
+          "value": 0
+        },
+        {
+          "name": "Sha_512",
+          "value": 1
+        },
+        {
+          "name": "Sha3_384",
+          "value": 2
+        },
+        {
+          "name": "Sha3_512",
+          "value": 3
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2251
+        ]
+      }
+    },
+    {
+      "name": "MeasurementType",
+      "variants": [
+        {
+          "name": "Initial",
+          "value": 0
+        },
+        {
+          "name": "Runtime",
+          "value": 1
+        }
+      ],
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2288,
+          2294
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "COVE_TSM_CAP_PROMOTE_TVM",
+      "value": 0,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          822
+        ]
+      }
+    },
+    {
+      "name": "COVE_TSM_CAP_ATTESTATION_LOCAL",
+      "value": 1,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          822
+        ]
+      }
+    },
+    {
+      "name": "COVE_TSM_CAP_ATTESTATION_REMOTE",
+      "value": 2,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          822
+        ]
+      }
+    },
+    {
+      "name": "COVE_TSM_CAP_AIA",
+      "value": 3,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          822
+        ]
+      }
+    },
+    {
+      "name": "COVE_TSM_CAP_MRIF",
+      "value": 4,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          822
+        ]
+      }
+    },
+    {
+      "name": "COVE_TSM_CAP_MEMORY_ALLOCATION",
+      "value": 5,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          764,
+          822
+        ]
+      }
+    },
+    {
+      "name": "ATTESTATION_CERTIFICATE_CBOR",
+      "value": 1,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2317
+        ]
+      }
+    },
+    {
+      "name": "ATTESTATION_CERTIFICATE_X509",
+      "value": 2,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2317
+        ]
+      }
+    },
+    {
+      "name": "MAX_INITIAL_MEASUREMENT_REGISTERS",
+      "value": 8,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2317
+        ]
+      }
+    },
+    {
+      "name": "MAX_RUNTIME_MEASUREMENT_REGISTERS",
+      "value": 18,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2317
+        ]
+      }
+    },
+    {
+      "name": "MAX_MEASUREMENT_REGISTERS",
+      "value": 26,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2317
+        ]
+      }
+    },
+    {
+      "name": "UNMAPPED_TCG_PCR",
+      "value": 255,
+      "source": {
+        "commit": "f9ff6c63",
+        "lines": [
+          2242,
+          2317
+        ]
+      }
+    }
+  ]
+}
