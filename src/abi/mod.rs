@@ -43,6 +43,10 @@ pub mod guest;
 pub mod host;
 pub mod interrupt;
 pub mod nacl;
+/// Machine-generated CoVE v0.7 specification tables, error vocabularies and
+/// compile-time ABI assertions (see `cargo xtask spec-check`).
+#[path = "spec_generated.rs"]
+pub mod spec;
 #[cfg(feature = "supd")]
 pub mod supd;
 pub mod types;

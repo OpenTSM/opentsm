@@ -68,12 +68,14 @@ fn check_pinned_commit(spec_path: &Path, bytes: &[u8]) -> Result<(), String> {
 
 struct Artifacts {
     manifest_json: String,
+    rust_spec: String,
     c_header: String,
 }
 
 fn build_artifacts(manifest: &SpecManifest) -> Artifacts {
     Artifacts {
         manifest_json: manifest.to_pretty_json(),
+        rust_spec: codegen::generate_rust_spec(manifest),
         c_header: codegen::generate_c_header(manifest),
     }
 }
@@ -195,6 +197,12 @@ fn run(check: bool, spec_override: Option<PathBuf>) -> Result<(), String> {
     write_or_check(
         &root.join("spec/cove-v0.7.manifest.json"),
         &artifacts.manifest_json,
+        check,
+        &mut failures,
+    )?;
+    write_or_check(
+        &root.join("src/abi/spec_generated.rs"),
+        &artifacts.rust_spec,
         check,
         &mut failures,
     )?;
