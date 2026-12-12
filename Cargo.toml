@@ -12,6 +12,10 @@ authors = ["The OpenTSM Authors"]
 repository = "https://github.com/OpenTSM/opentsm"
 description = "no_std Rust traits, ABI types, and page/fence state machines for RISC-V CoVE TSMs"
 
+[workspace.lints.clippy]
+allow_attributes_without_reason = "deny"
+debug_assert_with_mut_call = "deny"
+
 [package]
 name = "opentsm"
 version.workspace = true
@@ -31,5 +35,93 @@ keywords = ["riscv", "cove", "confidential-computing", "tsm", "no-std"]
 categories = ["embedded", "no-std", "hardware-support"]
 
 [features]
+default = ["full"]
+# TSM traits, default-deny dispatcher, and page/fence/TVM state machines.
+# With `default-features = false` and no features, only `abi` is compiled.
+framework = []
+# Complete CoVE v0.7 surface: all COVH capabilities, COVI, attestation, and helpers.
+full = [
+    "framework",
+    "covh-dynamic",
+    "covh-multistep",
+    "covh-promote",
+    "covh-demand-paging",
+    "covh-shared",
+    "covi",
+    "attestation-local",
+    "attestation-remote",
+    "hashed-epochs",
+]
+# Deployment Model 1 (DM1) profile: multi-step creation, dynamic memory,
+# demand paging, shared pages, and remote attestation (no single-step promotion).
+# `covi` (AIA) is orthogonal and can be added to either profile (e.g.
+# `["dm1", "covi"]`); `dm1` and `dm3` alone report `AIA = 0` (legacy interrupts).
+dm1 = [
+    "framework",
+    "covh-dynamic",
+    "covh-multistep",
+    "covh-demand-paging",
+    "covh-shared",
+    "attestation-remote",
+]
+# Deployment Model 3 (DM3) profile (CoVE Appendix D): single-step `PromoteToTvm`,
+# shared pages, and local attestation (static partitioning; no dynamic conversion,
+# multi-step creation, or demand paging). Add `attestation-remote` as well if the
+# deployment serves remote evidence (`GetEvidence`) when `tap_addr` is 0.
+dm3 = ["framework", "covh-promote", "covh-shared", "attestation-local"]
+# Dynamic host/confidential page conversion and global fences: COVH FIDs 1-4.
+covh-dynamic = ["framework"]
+# Multi-step TVM creation (`TVM_INITIALIZING`): COVH FIDs 5, 6, 9, 11.
+covh-multistep = ["framework"]
+# Single-step TVM promotion: COVH FID 7 and the NACL promotion reader.
+covh-promote = ["framework"]
+# Dynamic TVM memory allocation and demand paging: COVH FIDs 10, 12, 16-19.
+covh-demand-paging = ["framework"]
+# Shared non-confidential TVM memory: COVH FID 13 and COVG FIDs 2, 3.
+covh-shared = ["framework"]
+# CoVE Interrupt extension (COVI): `CoveInterrupt` and AIA dispatch.
+covi = ["framework"]
+# TVM measurement registers: COVG FIDs 6, 7, 10 and measurement methods.
+measurement = ["framework"]
+# Local attestation and TAP secrets: COVG FID 9 (`RetrieveSecret`).
+attestation-local = ["framework", "measurement"]
+# Remote attestation evidence: COVG FID 8 (`GetEvidence`).
+attestation-remote = ["framework", "measurement"]
+# Open-addressed hash-table epoch store (`HashedPageEpochStore`).
+hashed-epochs = ["framework"]
+# Low-level transition entry points for tests and proofs.
+internals = ["framework"]
+# Reference platform and `MockTsm` for host tests and TSM templates.
+mock = ["framework"]
+# CoVE v0.7 conformance test suite (`conformance` module) for TSM implementations.
+conformance = []
 # SUPD supervisor-domain enumeration (`abi::supd`), implemented by the RDSM rather than the TSM.
 supd = []
+
+[lints]
+workspace = true
+
+[dev-dependencies]
+# Enable `mock` (and `framework`) for integration tests without pulling
+# `default` (`full`) into `--no-default-features --features <feat> --tests` builds.
+opentsm = { path = ".", default-features = false, features = ["mock", "internals"] }
+
+[[test]]
+name = "pages"
+required-features = ["framework", "internals"]
+
+[[test]]
+name = "owner_binding"
+required-features = ["framework", "internals"]
+
+[[test]]
+name = "batch_atomicity"
+required-features = ["hashed-epochs", "internals"]
+
+[[test]]
+name = "registry"
+required-features = ["mock"]
+
+[[test]]
+name = "exhaustive"
+required-features = ["framework", "internals"]
