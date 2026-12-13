@@ -107,6 +107,14 @@ workspace = true
 opentsm = { path = ".", default-features = false, features = ["mock", "internals"] }
 
 [[test]]
+name = "dispatch"
+required-features = ["full", "mock"]
+
+[[test]]
+name = "default_handlers"
+required-features = ["full", "mock"]
+
+[[test]]
 name = "pages"
 required-features = ["framework", "internals"]
 
@@ -123,5 +131,13 @@ name = "registry"
 required-features = ["mock"]
 
 [[test]]
+name = "nacl"
+required-features = ["framework"]
+
+[[test]]
 name = "exhaustive"
 required-features = ["framework", "internals"]
+
+[[test]]
+name = "feature_gates"
+required-features = ["framework"]

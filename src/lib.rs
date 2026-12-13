@@ -4,7 +4,10 @@
 //!   `no_std` wire ABI: calls, fixed-layout structures, and error codes.
 //! * The `framework` feature (enabled by `full`, `dm1`, `dm3`, and every leaf
 //!   capability feature) adds the `Tsm` traits, a default-deny dispatcher, and
-//!   CoVE state machines. Unimplemented methods return [`abi::Error::NotSupported`].
+//!   CoVE state machines. Unimplemented methods return
+//!   [`abi::Error::NotSupported`].
+//! * The non-default `conformance` feature adds the `conformance` test suite,
+//!   usable against `opentsm` or foreign TSMs as a dev-dependency.
 //!
 //! # Minimal shape
 //!
@@ -34,18 +37,29 @@
 pub mod abi;
 
 #[cfg(feature = "framework")]
+pub mod dispatch;
+#[cfg(feature = "framework")]
 pub mod fence;
 #[cfg(feature = "mock")]
 pub mod mock;
+#[cfg(feature = "framework")]
+pub mod nacl;
 #[cfg(feature = "framework")]
 pub mod pages;
 #[cfg(feature = "framework")]
 pub mod platform;
 #[cfg(feature = "framework")]
+pub mod policy;
+#[cfg(feature = "framework")]
 pub mod registry;
 #[cfg(feature = "framework")]
 pub mod traits;
 
+#[cfg(feature = "framework")]
+pub use dispatch::{
+    DispatchOutcome, GuestContext, handle_ecall, handle_ecall_with_policy, handle_guest_ecall,
+    handle_guest_ecall_with_policy, handle_host_ecall, handle_host_ecall_with_policy,
+};
 #[cfg(all(feature = "framework", any(test, feature = "internals")))]
 pub use fence::{ConversionTicket, FenceEvidence, FenceToken, StopTicket, begin_tvm_stop};
 #[cfg(feature = "framework")]
@@ -70,6 +84,11 @@ pub use pages::{TransitionAuth, transition, transition_raw, transition_strict};
 pub use platform::NullPageHardware;
 #[cfg(feature = "framework")]
 pub use platform::{HostMemory, PageHardware, PageKind, Platform};
+#[cfg(feature = "framework")]
+pub use policy::{
+    COVG_FORWARD_PRACTICAL_DM1, COVG_FORWARD_SPEC_LITERAL, CovgForwardingPolicy, DispatchPolicy,
+    ErrorPolicy, ForwardRule,
+};
 #[cfg(feature = "framework")]
 pub use registry::TvmRegistry;
 #[cfg(feature = "covi")]

@@ -5,6 +5,15 @@
 use crate::abi::{GuestPhysAddr, HostPhysAddr, Result, TsmHandle};
 use crate::pages::PageOp;
 
+/// Size of the largest parameter block `dispatch::read_wire` copies:
+/// `TvmAiaParams` (32 B) with `covi`, otherwise `TvmCreateParams` (16 B).
+#[cfg(feature = "covi")]
+pub(crate) const MAX_WIRE_SIZE: usize = crate::abi::TvmAiaParams::SIZE;
+#[cfg(all(not(feature = "covi"), feature = "covh-multistep"))]
+pub(crate) const MAX_WIRE_SIZE: usize = crate::abi::TvmCreateParams::SIZE;
+#[cfg(all(feature = "covi", feature = "covh-multistep"))]
+const _: () = assert!(crate::abi::TvmCreateParams::SIZE <= MAX_WIRE_SIZE);
+
 /// Access to non-confidential host physical memory.
 ///
 /// Implementations of `read_host` and `write_host` must make their copy
