@@ -127,6 +127,10 @@ name = "batch_atomicity"
 required-features = ["hashed-epochs", "internals"]
 
 [[test]]
+name = "hardware_hooks"
+required-features = ["framework", "internals"]
+
+[[test]]
 name = "registry"
 required-features = ["mock"]
 
@@ -141,3 +145,15 @@ required-features = ["framework", "internals"]
 [[test]]
 name = "feature_gates"
 required-features = ["framework"]
+
+[[test]]
+name = "isolation_walk"
+required-features = ["full", "mock"]
+
+[[test]]
+name = "fault_walk"
+required-features = ["framework", "internals"]
+
+[[test]]
+name = "interrupt_files"
+required-features = ["framework", "internals"]
