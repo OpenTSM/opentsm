@@ -70,6 +70,10 @@ struct Artifacts {
     manifest_json: String,
     rust_spec: String,
     c_header: String,
+    golden: String,
+    golden_json: String,
+    forwarding: String,
+    doc_section: String,
 }
 
 fn build_artifacts(manifest: &SpecManifest) -> Artifacts {
@@ -77,6 +81,10 @@ fn build_artifacts(manifest: &SpecManifest) -> Artifacts {
         manifest_json: manifest.to_pretty_json(),
         rust_spec: codegen::generate_rust_spec(manifest),
         c_header: codegen::generate_c_header(manifest),
+        golden: codegen::generate_conformance_golden(manifest),
+        golden_json: codegen::generate_golden_json(manifest),
+        forwarding: codegen::generate_dispatch_forwarding(manifest),
+        doc_section: codegen::generate_spec_map_section(manifest),
     }
 }
 
@@ -155,6 +163,53 @@ fn write_or_check(
     }
 }
 
+fn update_doc_section(
+    doc_path: &Path,
+    section: &str,
+    check: bool,
+    failures: &mut usize,
+) -> Result<(), String> {
+    let existing = std::fs::read_to_string(doc_path)
+        .map_err(|e| format!("reading {}: {e}", doc_path.display()))?;
+    let begins: Vec<usize> = existing
+        .match_indices(codegen::BEGIN_GENERATED)
+        .map(|(i, _)| i)
+        .collect();
+    let ends: Vec<usize> = existing
+        .match_indices(codegen::END_GENERATED)
+        .map(|(i, _)| i)
+        .collect();
+    let markers = match (begins.as_slice(), ends.as_slice()) {
+        ([], []) => None,
+        ([start], [end]) if start < end => Some((*start, *end)),
+        _ => {
+            return Err(format!(
+                "{}: malformed generated-section markers ({} begin, {} end; expected none or one ordered pair)",
+                doc_path.display(),
+                begins.len(),
+                ends.len(),
+            ));
+        }
+    };
+    let rendered = if let Some((start, end)) = markers {
+        let end = end + codegen::END_GENERATED.len();
+        let mut s = String::with_capacity(existing.len() + section.len());
+        s.push_str(&existing[..start]);
+        s.push_str(section.trim_end());
+        s.push_str(&existing[end..]);
+        s
+    } else {
+        let mut s = existing;
+        if !s.ends_with('\n') {
+            s.push('\n');
+        }
+        s.push_str("\n## Generated spec function signatures and error tables\n\n");
+        s.push_str(section);
+        s
+    };
+    write_or_check(doc_path, &rendered, check, failures)
+}
+
 fn run(check: bool, spec_override: Option<PathBuf>) -> Result<(), String> {
     let root = workspace_root();
     let spec_path = spec_override.unwrap_or_else(|| default_spec_path(&root));
@@ -212,10 +267,35 @@ fn run(check: bool, spec_override: Option<PathBuf>) -> Result<(), String> {
         check,
         &mut failures,
     )?;
+    write_or_check(
+        &root.join("src/conformance/golden_generated.rs"),
+        &artifacts.golden,
+        check,
+        &mut failures,
+    )?;
+    write_or_check(
+        &root.join("data/cove-v0.7.golden.json"),
+        &artifacts.golden_json,
+        check,
+        &mut failures,
+    )?;
+    write_or_check(
+        &root.join("tests/forwarding_generated.rs"),
+        &artifacts.forwarding,
+        check,
+        &mut failures,
+    )?;
+    update_doc_section(
+        &root.join("docs/spec-map.md"),
+        &artifacts.doc_section,
+        check,
+        &mut failures,
+    )?;
 
     if check && failures > 0 {
         return Err(format!("{failures} generated artifact(s) out of sync"));
     }
+    check_duty_tags(&root, &manifest)?;
 
     Ok(())
 }
@@ -289,4 +369,89 @@ fn main() -> ExitCode {
             ExitCode::FAILURE
         }
     }
+}
+
+/// Verifies that the per-extension tables in `docs/spec-map.md` and the
+/// handler rustdocs in `src/traits.rs` cite the same duties as
+/// `codegen::fid_duties`.
+fn check_duty_tags(root: &Path, manifest: &SpecManifest) -> Result<(), String> {
+    let spec_map = std::fs::read_to_string(root.join("docs/spec-map.md"))
+        .map_err(|e| format!("reading spec-map.md: {e}"))?;
+    let traits_rs = std::fs::read_to_string(root.join("src/traits.rs"))
+        .map_err(|e| format!("reading traits.rs: {e}"))?;
+    let mut mismatches = Vec::new();
+    for f in &manifest.functions {
+        if f.ext == "SUPD" {
+            continue;
+        }
+        let expected = codegen::fid_duties(&f.ext, f.fid);
+        let row_prefix = format!("| {} | `{}` |", f.fid, f.name);
+        let Some(row) = spec_map.lines().find(|l| l.starts_with(&row_prefix)) else {
+            mismatches.push(format!("spec-map.md missing row for {}", f.name));
+            continue;
+        };
+        let cells: Vec<&str> = row.split('|').map(str::trim).collect();
+        let handler = cells.get(4).copied().unwrap_or("").trim_matches('`');
+        let got = cells.get(6).copied().unwrap_or("");
+        if got != expected {
+            mismatches.push(format!(
+                "spec-map.md {}: expected {expected}, got {got}",
+                f.name
+            ));
+        }
+        let needle = format!("fn {handler}(");
+        let Some(pos) = traits_rs.find(&needle) else {
+            mismatches.push(format!("traits.rs missing handler {handler}"));
+            continue;
+        };
+        // Walk up over doc comments and (possibly multi-line) attributes.
+        let lines: Vec<&str> = traits_rs[..pos]
+            .lines()
+            .rev()
+            .skip_while(|l| l.trim().is_empty())
+            .collect();
+        let mut i = 0;
+        let mut tag = "";
+        while i < lines.len() {
+            let t = lines[i].trim();
+            if t.starts_with("///") {
+                if t.contains("Integrator dut") {
+                    tag = lines[i];
+                    break;
+                }
+                i += 1;
+            } else if t.starts_with("#[") || t.contains(']') {
+                let mut depth: isize = 0;
+                loop {
+                    let l = lines[i];
+                    depth += l.matches(']').count() as isize - l.matches('[').count() as isize;
+                    i += 1;
+                    if depth <= 0 && l.trim_start().starts_with("#[") || i >= lines.len() {
+                        break;
+                    }
+                }
+            } else {
+                break;
+            }
+        }
+        let normalized = tag.replace(['`', '[', ']'], "");
+        let duties_part = normalized
+            .split_once(':')
+            .map(|(_, r)| r.trim().trim_end_matches('.'))
+            .filter(|r| !r.is_empty())
+            .unwrap_or("--");
+        if duties_part != expected {
+            mismatches.push(format!(
+                "traits.rs {handler}: expected {expected}, got {duties_part}"
+            ));
+        }
+    }
+    if !mismatches.is_empty() {
+        return Err(format!(
+            "integrator duty tags out of sync: {}",
+            mismatches.join("; ")
+        ));
+    }
+    println!("duty tags ok: spec-map.md and traits.rs match fid_duties");
+    Ok(())
 }

@@ -34,7 +34,12 @@
 #![forbid(unsafe_code)]
 #![warn(missing_docs)]
 
+#[cfg(feature = "conformance")]
+extern crate alloc;
+
 pub mod abi;
+#[cfg(feature = "conformance")]
+pub mod conformance;
 
 #[cfg(feature = "framework")]
 pub mod dispatch;

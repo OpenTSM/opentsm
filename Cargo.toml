@@ -143,6 +143,14 @@ name = "exhaustive"
 required-features = ["framework", "internals"]
 
 [[test]]
+name = "conformance"
+required-features = ["full", "conformance", "mock"]
+
+[[test]]
+name = "forwarding_generated"
+required-features = ["full", "conformance", "mock"]
+
+[[test]]
 name = "feature_gates"
 required-features = ["framework"]
 

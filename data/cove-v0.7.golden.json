@@ -1,0 +1,1367 @@
+{
+  "calls": [
+    {
+      "a6": "0x0",
+      "arg_names": [
+        "active_domains"
+      ],
+      "args": [
+        "0x00010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x53555044",
+      "errors": [
+        "SUCCESS",
+        "FAILED"
+      ],
+      "ext": "SUPD",
+      "fid": 0,
+      "name": "sbi_supd_get_active_domains",
+      "variant": null
+    },
+    {
+      "a6": "0x0",
+      "arg_names": [
+        "tsm_info_address",
+        "tsm_info_len"
+      ],
+      "args": [
+        "0x00010001",
+        "0x00020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 0,
+      "name": "sbi_covh_get_tsm_info",
+      "variant": "GetTsmInfo"
+    },
+    {
+      "a6": "0x1",
+      "arg_names": [
+        "base_page_address",
+        "num_pages"
+      ],
+      "args": [
+        "0x01010001",
+        "0x01020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 1,
+      "name": "sbi_covh_convert_pages",
+      "variant": "ConvertPages"
+    },
+    {
+      "a6": "0x2",
+      "arg_names": [
+        "base_page_address",
+        "num_pages"
+      ],
+      "args": [
+        "0x02010001",
+        "0x02020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 2,
+      "name": "sbi_covh_reclaim_pages",
+      "variant": "ReclaimPages"
+    },
+    {
+      "a6": "0x3",
+      "arg_names": [],
+      "args": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "ALREADY_STARTED",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 3,
+      "name": "sbi_covh_global_fence",
+      "variant": "InitiateGlobalFence"
+    },
+    {
+      "a6": "0x4",
+      "arg_names": [],
+      "args": [
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 4,
+      "name": "sbi_covh_local_fence",
+      "variant": "LocalFence"
+    },
+    {
+      "a6": "0x5",
+      "arg_names": [
+        "tvm_create_params_addr",
+        "tvm_create_params_len"
+      ],
+      "args": [
+        "0x05010001",
+        "0x05020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 5,
+      "name": "sbi_covh_create_tvm",
+      "variant": "CreateTvm"
+    },
+    {
+      "a6": "0x6",
+      "arg_names": [
+        "tvm_guest_id",
+        "entry_sepc",
+        "entry_arg",
+        "tvm_identity_addr"
+      ],
+      "args": [
+        "0x06010001",
+        "0x06020002",
+        "0x06030003",
+        "0x06040004",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 6,
+      "name": "sbi_covh_finalize_tvm",
+      "variant": "FinalizeTvm"
+    },
+    {
+      "a6": "0x7",
+      "arg_names": [
+        "fdt_addr",
+        "tap_addr",
+        "entry_sepc",
+        "tvm_identity_addr"
+      ],
+      "args": [
+        "0x07010001",
+        "0x07020002",
+        "0x07030003",
+        "0x07040004",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "AUTH",
+        "OUT_OF_MEMORY",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 7,
+      "name": "sbi_covh_promote_to_tvm",
+      "variant": "PromoteToTvm"
+    },
+    {
+      "a6": "0x8",
+      "arg_names": [
+        "tvm_guest_id"
+      ],
+      "args": [
+        "0x08010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 8,
+      "name": "sbi_covh_destroy_tvm",
+      "variant": "DestroyTvm"
+    },
+    {
+      "a6": "0x9",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_gpa_addr",
+        "region_len"
+      ],
+      "args": [
+        "0x09010001",
+        "0x09020002",
+        "0x09030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 9,
+      "name": "sbi_covh_add_tvm_memory_region",
+      "variant": "AddTvmMemoryRegion"
+    },
+    {
+      "a6": "0xa",
+      "arg_names": [
+        "tvm_guest_id",
+        "base_page_address",
+        "num_pages"
+      ],
+      "args": [
+        "0x0A010001",
+        "0x0A020002",
+        "0x0A030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "OUT_OF_PTPAGES",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 10,
+      "name": "sbi_covh_add_tvm_page_table_pages",
+      "variant": "AddTvmPageTablePages"
+    },
+    {
+      "a6": "0xb",
+      "arg_names": [
+        "tvm_guest_id",
+        "source_address",
+        "dest_address",
+        "tsm_page_type",
+        "num_pages",
+        "tvm_guest_gpa"
+      ],
+      "args": [
+        "0x0B010001",
+        "0x0B020002",
+        "0x0B030003",
+        "0x2",
+        "0x0B050005",
+        "0x0B060006"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 11,
+      "name": "sbi_covh_add_tvm_measured_pages",
+      "variant": "AddTvmMeasuredPages"
+    },
+    {
+      "a6": "0xc",
+      "arg_names": [
+        "tvm_guest_id",
+        "base_page_address",
+        "tsm_page_type",
+        "num_pages",
+        "tvm_base_page_address"
+      ],
+      "args": [
+        "0x0C010001",
+        "0x0C020002",
+        "0x2",
+        "0x0C040004",
+        "0x0C050005",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 12,
+      "name": "sbi_covh_add_tvm_zero_pages",
+      "variant": "AddTvmZeroPages"
+    },
+    {
+      "a6": "0xd",
+      "arg_names": [
+        "tvm_guest_id",
+        "base_page_address",
+        "tsm_page_type",
+        "num_pages",
+        "tvm_base_page_address"
+      ],
+      "args": [
+        "0x0D010001",
+        "0x0D020002",
+        "0x2",
+        "0x0D040004",
+        "0x0D050005",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 13,
+      "name": "sbi_covh_add_tvm_shared_pages",
+      "variant": "AddTvmSharedPages"
+    },
+    {
+      "a6": "0xe",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id",
+        "tvm_state_page_addr"
+      ],
+      "args": [
+        "0x0E010001",
+        "0x0E020002",
+        "0x0E030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 14,
+      "name": "sbi_covh_create_tvm_vcpu",
+      "variant": "CreateTvmVcpu"
+    },
+    {
+      "a6": "0xf",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id"
+      ],
+      "args": [
+        "0x0F010001",
+        "0x0F020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 15,
+      "name": "sbi_covh_run_tvm_vcpu",
+      "variant": "RunTvmVcpu"
+    },
+    {
+      "a6": "0x10",
+      "arg_names": [
+        "tvm_guest_id"
+      ],
+      "args": [
+        "0x10010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "ALREADY_STARTED",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 16,
+      "name": "sbi_covh_tvm_fence",
+      "variant": "TvmFence"
+    },
+    {
+      "a6": "0x11",
+      "arg_names": [
+        "tvm_guest_id",
+        "gpa",
+        "length"
+      ],
+      "args": [
+        "0x11010001",
+        "0x11020002",
+        "0x11030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "INVALID_ADDRESS",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 17,
+      "name": "sbi_covh_tvm_invalidate_pages",
+      "variant": "TvmInvalidatePages"
+    },
+    {
+      "a6": "0x12",
+      "arg_names": [
+        "tvm_guest_id",
+        "gpa",
+        "length"
+      ],
+      "args": [
+        "0x12010001",
+        "0x12020002",
+        "0x12030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "INVALID_ADDRESS",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 18,
+      "name": "sbi_covh_tvm_validate_pages",
+      "variant": "TvmValidatePages"
+    },
+    {
+      "a6": "0x13",
+      "arg_names": [
+        "tvm_guest_id",
+        "gpa",
+        "length"
+      ],
+      "args": [
+        "0x13010001",
+        "0x13020002",
+        "0x13030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5648",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "INVALID_ADDRESS",
+        "FAILED"
+      ],
+      "ext": "COVH",
+      "fid": 19,
+      "name": "sbi_covh_tvm_remove_pages",
+      "variant": "TvmRemovePages"
+    },
+    {
+      "a6": "0x0",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_aia_params_addr",
+        "tvm_aia_params_len"
+      ],
+      "args": [
+        "0x00010001",
+        "0x00020002",
+        "0x00030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 0,
+      "name": "sbi_covi_init_tvm_aia",
+      "variant": "InitTvmAia"
+    },
+    {
+      "a6": "0x1",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id",
+        "tvm_vcpu_imsic_gpa"
+      ],
+      "args": [
+        "0x01010001",
+        "0x01020002",
+        "0x01030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 1,
+      "name": "sbi_covi_set_tvm_aia_cpu_imsic_addr",
+      "variant": "SetTvmAiaCpuImsicAddr"
+    },
+    {
+      "a6": "0x2",
+      "arg_names": [
+        "imsic_page_addr"
+      ],
+      "args": [
+        "0x02010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 2,
+      "name": "sbi_covi_convert_aia_imsic",
+      "variant": "ConvertAiaImsic"
+    },
+    {
+      "a6": "0x3",
+      "arg_names": [
+        "imsic_page_addr"
+      ],
+      "args": [
+        "0x03010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 3,
+      "name": "sbi_covi_reclaim_tvm_aia_imsic",
+      "variant": "ReclaimTvmAiaImsic"
+    },
+    {
+      "a6": "0x4",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id",
+        "imsic_mask"
+      ],
+      "args": [
+        "0x04010001",
+        "0x04020002",
+        "0x04030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 4,
+      "name": "sbi_covi_bind_aia_imsic",
+      "variant": "BindAiaImsic"
+    },
+    {
+      "a6": "0x5",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id"
+      ],
+      "args": [
+        "0x05010001",
+        "0x05020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 5,
+      "name": "sbi_covi_unbind_aia_imsic_begin",
+      "variant": "UnbindAiaImsicBegin"
+    },
+    {
+      "a6": "0x6",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id"
+      ],
+      "args": [
+        "0x06010001",
+        "0x06020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 6,
+      "name": "sbi_covi_unbind_aia_imsic_end",
+      "variant": "UnbindAiaImsicEnd"
+    },
+    {
+      "a6": "0x7",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id",
+        "interrupt_id"
+      ],
+      "args": [
+        "0x07010001",
+        "0x07020002",
+        "0x07030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 7,
+      "name": "sbi_covi_inject_tvm_cpu",
+      "variant": "InjectTvmCpu"
+    },
+    {
+      "a6": "0x8",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id",
+        "imsic_mask"
+      ],
+      "args": [
+        "0x08010001",
+        "0x08020002",
+        "0x08030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 8,
+      "name": "sbi_covi_rebind_aia_imsic_begin",
+      "variant": "RebindAiaImsicBegin"
+    },
+    {
+      "a6": "0x9",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id"
+      ],
+      "args": [
+        "0x09010001",
+        "0x09020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 9,
+      "name": "sbi_covi_rebind_aia_imsic_clone",
+      "variant": "RebindAiaImsicClone"
+    },
+    {
+      "a6": "0xa",
+      "arg_names": [
+        "tvm_guest_id",
+        "tvm_vcpu_id"
+      ],
+      "args": [
+        "0x0A010001",
+        "0x0A020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5649",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVI",
+      "fid": 10,
+      "name": "sbi_covi_rebind_aia_imsic_end",
+      "variant": "RebindAiaImsicEnd"
+    },
+    {
+      "a6": "0x0",
+      "arg_names": [
+        "tvm_gpa_addr",
+        "region_len"
+      ],
+      "args": [
+        "0x00010001",
+        "0x00020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 0,
+      "name": "sbi_covg_add_mmio_region",
+      "variant": "AddMmioRegion"
+    },
+    {
+      "a6": "0x1",
+      "arg_names": [
+        "tvm_gpa_addr",
+        "region_len"
+      ],
+      "args": [
+        "0x01010001",
+        "0x01020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 1,
+      "name": "sbi_covg_remove_mmio_region",
+      "variant": "RemoveMmioRegion"
+    },
+    {
+      "a6": "0x2",
+      "arg_names": [
+        "tvm_gpa_addr",
+        "region_len"
+      ],
+      "args": [
+        "0x02010001",
+        "0x02020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 2,
+      "name": "sbi_covg_share_memory_region",
+      "variant": "ShareMemoryRegion"
+    },
+    {
+      "a6": "0x3",
+      "arg_names": [
+        "tvm_gpa_addr",
+        "region_len"
+      ],
+      "args": [
+        "0x03010001",
+        "0x03020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 3,
+      "name": "sbi_covg_unshare_memory_region",
+      "variant": "UnshareMemoryRegion"
+    },
+    {
+      "a6": "0x4",
+      "arg_names": [
+        "interrupt_id"
+      ],
+      "args": [
+        "0x04010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 4,
+      "name": "sbi_covg_allow_external_interrupt",
+      "variant": "AllowExternalInterrupt"
+    },
+    {
+      "a6": "0x5",
+      "arg_names": [
+        "interrupt_id"
+      ],
+      "args": [
+        "0x05010001",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 5,
+      "name": "sbi_covg_deny_external_interrupt",
+      "variant": "DenyExternalInterrupt"
+    },
+    {
+      "a6": "0x6",
+      "arg_names": [
+        "tvm_gpa_cap_addr",
+        "caps_size"
+      ],
+      "args": [
+        "0x06010001",
+        "0x06020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 6,
+      "name": "sbi_covg_get_attcaps",
+      "variant": "GetAttestationCapabilities"
+    },
+    {
+      "a6": "0x7",
+      "arg_names": [
+        "msmt_buf_addr",
+        "msmt_buf_len",
+        "msmt_index"
+      ],
+      "args": [
+        "0x07010001",
+        "0x07020002",
+        "0x07030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 7,
+      "name": "sbi_covg_extend_measurement",
+      "variant": "ExtendMeasurement"
+    },
+    {
+      "a6": "0x8",
+      "arg_names": [
+        "pub_key_addr",
+        "pub_key_size",
+        "challenge_data_addr",
+        "cert_format",
+        "cert_addr_out",
+        "cert_size"
+      ],
+      "args": [
+        "0x08010001",
+        "0x08020002",
+        "0x08030003",
+        "0x08040004",
+        "0x08050005",
+        "0x08060006"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "BUSY",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 8,
+      "name": "sbi_covg_get_evidence",
+      "variant": "GetEvidence"
+    },
+    {
+      "a6": "0x9",
+      "arg_names": [
+        "buf_addr",
+        "buf_size"
+      ],
+      "args": [
+        "0x09010001",
+        "0x09020002",
+        "0x0",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "AUTH"
+      ],
+      "ext": "COVG",
+      "fid": 9,
+      "name": "sbi_covg_retrieve_secret",
+      "variant": "RetrieveSecret"
+    },
+    {
+      "a6": "0xa",
+      "arg_names": [
+        "msmt_buf_addr_out",
+        "msmt_buf_size",
+        "msmt_index"
+      ],
+      "args": [
+        "0x0A010001",
+        "0x0A020002",
+        "0x0A030003",
+        "0x0",
+        "0x0",
+        "0x0"
+      ],
+      "eid": "0x434F5647",
+      "errors": [
+        "SUCCESS",
+        "INVALID_ADDRESS",
+        "INVALID_PARAM",
+        "FAILED"
+      ],
+      "ext": "COVG",
+      "fid": 10,
+      "name": "sbi_covg_read_measurement",
+      "variant": "ReadMeasurement"
+    }
+  ],
+  "spec": {
+    "commit": "f9ff6c63f27cdbcc15cc8d8d839bae2f01ef539f",
+    "document": "src/sbi_cove.adoc",
+    "repo": "riscv-non-isa/riscv-ap-tee",
+    "rev": "0.7"
+  },
+  "structs": [
+    {
+      "align": 8,
+      "bytes": "1112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000003132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb04142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f40",
+      "fields": [
+        {
+          "name": "scratch",
+          "offset": 0,
+          "size": 2048
+        },
+        {
+          "name": "_reserved",
+          "offset": 2048,
+          "size": 1920
+        },
+        {
+          "name": "dirty_bitmap",
+          "offset": 3968,
+          "size": 128
+        },
+        {
+          "name": "csrs",
+          "offset": 4096,
+          "size": 8192
+        }
+      ],
+      "name": "nacl_shmem",
+      "padding": [],
+      "size": 12288
+    },
+    {
+      "align": 8,
+      "bytes": "1112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f808182838485868788898a8b8c8d8e8f909192939495969798999a9b9c9d9e9fa0a1a2a3a4a5a6a7a8a9aaabacadaeafb0b1b2b3b4b5b6b7b8b9babbbcbdbebfc0c1c2c3c4c5c6c7c8c9cacbcccdcecfd0d1d2d3d4d5d6d7d8d9dadbdcdddedfe0e1e2e3e4e5e6e7e8e9eaebecedeeeff0f1f2f3f4f5f6f7f8f9fafbfcfdfeff000102030405060708090a0b0c0d0e0f1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "fields": [
+        {
+          "name": "guest_gprs",
+          "offset": 0,
+          "size": 256
+        },
+        {
+          "name": "_reserved",
+          "offset": 256,
+          "size": 1792
+        }
+      ],
+      "name": "tsm_shmem_scratch",
+      "padding": [],
+      "size": 2048
+    },
+    {
+      "align": 8,
+      "bytes": "020000002122232431323334000000004142434445464748515253545556575861626364656667687172737475767778",
+      "fields": [
+        {
+          "name": "tsm_state",
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "tsm_impl_id",
+          "offset": 4,
+          "size": 4
+        },
+        {
+          "name": "tsm_version",
+          "offset": 8,
+          "size": 4
+        },
+        {
+          "name": "tsm_capabilities",
+          "offset": 16,
+          "size": 8
+        },
+        {
+          "name": "tvm_state_pages",
+          "offset": 24,
+          "size": 8
+        },
+        {
+          "name": "tvm_max_vcpus",
+          "offset": 32,
+          "size": 8
+        },
+        {
+          "name": "tvm_vcpu_state_pages",
+          "offset": 40,
+          "size": 8
+        }
+      ],
+      "name": "tsm_info",
+      "padding": [
+        {
+          "len": 4,
+          "offset": 12
+        }
+      ],
+      "size": 48
+    },
+    {
+      "align": 8,
+      "bytes": "11121314151617182122232425262728",
+      "fields": [
+        {
+          "name": "tvm_page_directory_addr",
+          "offset": 0,
+          "size": 8
+        },
+        {
+          "name": "tvm_state_addr",
+          "offset": 8,
+          "size": 8
+        }
+      ],
+      "name": "tvm_create_params",
+      "padding": [],
+      "size": 16
+    },
+    {
+      "align": 8,
+      "bytes": "1112131415161718212223243132333441424344515253546162636400000000",
+      "fields": [
+        {
+          "name": "imsic_base_addr",
+          "offset": 0,
+          "size": 8
+        },
+        {
+          "name": "group_index_bits",
+          "offset": 8,
+          "size": 4
+        },
+        {
+          "name": "group_index_shift",
+          "offset": 12,
+          "size": 4
+        },
+        {
+          "name": "hart_index_bits",
+          "offset": 16,
+          "size": 4
+        },
+        {
+          "name": "guest_index_bits",
+          "offset": 20,
+          "size": 4
+        },
+        {
+          "name": "guests_per_hart",
+          "offset": 24,
+          "size": 4
+        }
+      ],
+      "name": "tvm_aia_params",
+      "padding": [
+        {
+          "len": 4,
+          "offset": 28
+        }
+      ],
+      "size": 32
+    },
+    {
+      "align": 8,
+      "bytes": "111213141516171803000000313233344151000003000000010000000000000003000000010000000100000003000000010000000200000003000000010000000300000003000000010000000400000003000000010000000500000003000000010000000600000003000000010000000700000003000000010000000800000003000000010000000900000003000000010000000a00000003000000010000000b00000003000000010000000c00000003000000010000000d00000003000000010000000e00000003000000010000000f00000003000000010000001000000003000000010000001100000003000000010000001200000003000000010000001300000003000000010000001400000003000000010000001500000003000000010000001600000003000000010000001700000003000000010000001800000003000000010000001900000000000000",
+      "fields": [
+        {
+          "name": "tcb_svn",
+          "offset": 0,
+          "size": 8
+        },
+        {
+          "name": "hash_algorithm",
+          "offset": 8,
+          "size": 4
+        },
+        {
+          "name": "certificate_formats",
+          "offset": 12,
+          "size": 4
+        },
+        {
+          "name": "initial_measurements",
+          "offset": 16,
+          "size": 1
+        },
+        {
+          "name": "runtime_measurements",
+          "offset": 17,
+          "size": 1
+        },
+        {
+          "name": "msmt_regs",
+          "offset": 20,
+          "size": 312
+        }
+      ],
+      "name": "AttestationCapabilities",
+      "padding": [
+        {
+          "len": 2,
+          "offset": 18
+        },
+        {
+          "len": 4,
+          "offset": 332
+        }
+      ],
+      "size": 336
+    },
+    {
+      "align": 4,
+      "bytes": "030000000100000031000000",
+      "fields": [
+        {
+          "name": "hash_algorithm",
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "measurement_type",
+          "offset": 4,
+          "size": 4
+        },
+        {
+          "name": "tcg_pcr_index",
+          "offset": 8,
+          "size": 1
+        }
+      ],
+      "name": "MeasurementRegisterDescriptor",
+      "padding": [
+        {
+          "len": 3,
+          "offset": 9
+        }
+      ],
+      "size": 12
+    }
+  ]
+}

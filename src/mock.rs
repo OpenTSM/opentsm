@@ -1,4 +1,4 @@
-//! Permissive test fixture for dispatcher tests.
+//! Permissive test fixture for dispatcher and conformance tests.
 //! `MockTsm` handlers accept any argument without checking TVM state or page
 //! ownership; do not copy it as a reference TSM. Platform tests can replace
 //! `MockMemory` with real MMIO code.
@@ -130,7 +130,8 @@ impl MockTsm {
         Self::with_capabilities(TsmCapabilities::NONE)
     }
 
-    /// Creates a ready TSM advertising `capabilities`.
+    /// Creates a ready TSM advertising `capabilities` (for capability-probing
+    /// and conformance tests).
     pub fn with_capabilities(tsm_capabilities: TsmCapabilities) -> Self {
         Self {
             info: TsmInfo::new(
