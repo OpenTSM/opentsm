@@ -1,5 +1,12 @@
 target/
+# Guard manual `tlc` runs (also excluded from the crate package in Cargo.toml).
+*.dump
+spec/tla/states/
 
 # macOS AppleDouble / Finder metadata
 ._*
 .DS_Store
+
+__pycache__/
+*.pyc
+*.pyo

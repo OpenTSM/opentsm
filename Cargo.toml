@@ -10,7 +10,7 @@ rust-version = "1.88"
 license = "Apache-2.0"
 authors = ["The OpenTSM Authors"]
 repository = "https://github.com/OpenTSM/opentsm"
-description = "no_std Rust traits, ABI types, and page/fence state machines for RISC-V CoVE TSMs"
+description = "no_std Rust traits, ABI types, and page/fence state machines for RISC-V CoVE TSMs, with a TLA+ model of the core state machines"
 
 [workspace.lints.clippy]
 allow_attributes_without_reason = "deny"
@@ -27,6 +27,8 @@ repository.workspace = true
 description.workspace = true
 readme = "README.md"
 exclude = [
+    "spec/tla/states",
+    "spec/tla/traces.jsonl",
     "*.dump",
     "._*",
     ".DS_Store",
@@ -89,7 +91,7 @@ attestation-local = ["framework", "measurement"]
 attestation-remote = ["framework", "measurement"]
 # Open-addressed hash-table epoch store (`HashedPageEpochStore`).
 hashed-epochs = ["framework"]
-# Low-level transition entry points for tests and proofs.
+# Low-level transition entry points for co-simulation and proofs.
 internals = ["framework"]
 # Reference platform and `MockTsm` for host tests and TSM templates.
 mock = ["framework"]
@@ -151,12 +153,8 @@ name = "forwarding_generated"
 required-features = ["full", "conformance", "mock"]
 
 [[test]]
-name = "feature_gates"
-required-features = ["framework"]
-
-[[test]]
-name = "isolation_walk"
-required-features = ["full", "mock"]
+name = "model_cosim"
+required-features = ["framework", "internals"]
 
 [[test]]
 name = "fault_walk"
@@ -165,3 +163,11 @@ required-features = ["framework", "internals"]
 [[test]]
 name = "interrupt_files"
 required-features = ["framework", "internals"]
+
+[[test]]
+name = "feature_gates"
+required-features = ["framework"]
+
+[[test]]
+name = "isolation_walk"
+required-features = ["full", "mock"]
