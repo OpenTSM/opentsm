@@ -13,6 +13,11 @@ use crate::fence::{FenceState, HartMask, MAX_HARTS, TvmState, TvmStopPermit, beg
 use crate::pages::{PageMeta, PageOwner};
 use crate::platform::PageHardware;
 
+// Kani proofs bound the machine to three harts so active-vCPU tracking fits
+// in CI memory; production builds track all `MAX_HARTS` harts.
+#[cfg(kani)]
+const TRACKED_HARTS: usize = 3;
+#[cfg(not(kani))]
 const TRACKED_HARTS: usize = MAX_HARTS as usize;
 
 #[derive(Debug)]

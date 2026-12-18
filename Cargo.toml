@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = [".", "xtask"]
+members = [".", "xtask", "crates/opentsm-verify"]
 default-members = [".", "xtask"]
 
 [workspace.package]
@@ -10,7 +10,13 @@ rust-version = "1.88"
 license = "Apache-2.0"
 authors = ["The OpenTSM Authors"]
 repository = "https://github.com/OpenTSM/opentsm"
-description = "no_std Rust traits, ABI types, and page/fence state machines for RISC-V CoVE TSMs, with a TLA+ model of the core state machines"
+description = "no_std Rust traits, ABI types, and page/fence state machines for RISC-V CoVE TSMs, with Kani and TLA+ models of the core state machines"
+
+[workspace.dependencies]
+opentsm = { path = ".", version = "0.1.0" }
+
+[workspace.lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ["cfg(kani)"] }
 
 [workspace.lints.clippy]
 allow_attributes_without_reason = "deny"
@@ -91,7 +97,7 @@ attestation-local = ["framework", "measurement"]
 attestation-remote = ["framework", "measurement"]
 # Open-addressed hash-table epoch store (`HashedPageEpochStore`).
 hashed-epochs = ["framework"]
-# Low-level transition entry points for co-simulation and proofs.
+# Low-level transition entry points for Kani proofs and co-simulation.
 internals = ["framework"]
 # Reference platform and `MockTsm` for host tests and TSM templates.
 mock = ["framework"]

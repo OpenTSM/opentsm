@@ -1,0 +1,14 @@
+[package]
+name = "opentsm-verify"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Kani proofs for OpenTSM"
+publish = false
+
+[dependencies]
+opentsm = { workspace = true, features = ["full", "internals"] }
+
+[lints]
+workspace = true
