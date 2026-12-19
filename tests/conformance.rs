@@ -1,5 +1,6 @@
 //! Tests of `opentsm::conformance`, including negative checks for the golden
-//! vectors, role checks, error vocabulary, and ABI checks.
+//! vectors, role checks, error vocabulary, and ABI checks. Foreign TSM use
+//! without the framework is in `examples/external-tsm-conformance`.
 
 use opentsm::abi::{
     ConfidentialPhysAddr, CoveCallSet, CoveHostCall, EXT_COVG, EXT_COVH, EXT_COVI, Error,

@@ -1,0 +1,18 @@
+[package]
+name = "dm3-tsm-conformance"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Minimal DM3 static-partitioning TSM example built on opentsm/dm3"
+publish = false
+
+# Intentionally a standalone workspace. `conformance` is enabled without
+# `full`, so `full` is never unified into this `dm3` build.
+[workspace]
+
+[dependencies]
+opentsm = { path = "../..", default-features = false, features = ["dm3"] }
+
+[dev-dependencies]
+opentsm = { path = "../..", default-features = false, features = ["dm3", "conformance"] }

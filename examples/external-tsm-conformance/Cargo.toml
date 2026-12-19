@@ -1,0 +1,15 @@
+[package]
+name = "external-tsm-conformance"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+license = "Apache-2.0"
+description = "Standalone example consumer of opentsm::conformance without opentsm framework traits"
+publish = false
+
+# Intentionally a standalone workspace so adding this example does not change
+# the root Cargo.toml or the root Cargo.lock.
+[workspace]
+
+[dependencies]
+opentsm = { path = "../..", default-features = false, features = ["conformance"] }
