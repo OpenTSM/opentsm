@@ -1447,7 +1447,7 @@ fn rust_trait_param_type(fn_name: &str, arg: &ArgSpec) -> String {
 pub const BEGIN_GENERATED: &str = "<!-- BEGIN GENERATED SPEC TABLES -->";
 pub const END_GENERATED: &str = "<!-- END GENERATED SPEC TABLES -->";
 
-/// Integrator duties applicable to
+/// Integrator duties (`docs/architecture.md` section 9.6) applicable to
 /// each COVH, COVI, or COVG FID; `--` marks calls dispatched by the
 /// framework with no additional integrator duty.
 pub fn fid_duties(ext: &str, fid: u64) -> &'static str {

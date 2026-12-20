@@ -9,7 +9,8 @@
 \*   Gpas   = {g0, g1}        (2 guest addresses per TVM, so aliases are modeled)
 \*   MaxGen = 2               (bound on fence generations for finite-state MC)
 \*
-\* TLB assumptions (see opentsm::platform::PageHardware::leave_tvm):
+\* TLB assumptions (see opentsm::platform::PageHardware::leave_tvm and
+\* docs/architecture.md section 9.6):
 \*   - Host accesses to NonConfidential pages may be cached in hostTlb[h]
 \*     until LocalFence(h) flushes them (sfence.vma and hfence.gvma,
 \*     both for all addresses and all VMIDs, after a PMP change).

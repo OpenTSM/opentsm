@@ -12,7 +12,7 @@ The "Default" column shows what an unoverridden trait method returns. `NotSuppor
 
 ## COVH (EID `0x434F5648`)
 
-The `Duties` column lists the integrator duties (`D1`-`D8`) for each call. For FID 0 (`GetTsmInfo`), `--` reflects that the full framework default implementation carries no per-handler duty; for other calls marked `--`, `PageTable::apply` and `TvmRegistry` enforce the page, fence, and lifecycle ordering and drive the `PageHardware` callbacks (the Section 9.6 platform obligations still apply overall).
+The `Duties` column lists the integrator duties (`D1`-`D8`, defined in `docs/architecture.md` section 9.6) for each call. For FID 0 (`GetTsmInfo`), `--` reflects that the full framework default implementation carries no per-handler duty; for other calls marked `--`, `PageTable::apply` and `TvmRegistry` enforce the page, fence, and lifecycle ordering and drive the `PageHardware` callbacks (the Section 9.6 platform obligations still apply overall).
 
 | FID | Spec function | ABI variant | Handler | Default | Duties |
 |---:|---|---|---|---|---|
@@ -37,7 +37,7 @@ The `Duties` column lists the integrator duties (`D1`-`D8`) for each call. For F
 | 18 | `sbi_covh_tvm_validate_pages` | `TvmValidatePages` | `tvm_validate_pages` | `NotSupported` | -- |
 | 19 | `sbi_covh_tvm_remove_pages` | `TvmRemovePages` | `tvm_remove_pages` | `NotSupported` | -- |
 
-Page handlers call `PageTable::apply` to check ownership, fence domains, and per-page epochs atomically and drive the paired `PageHardware` callbacks; see the architecture guide, Section 8.2. `CompleteConversion`, `TvmRemovePages` (confidential), and `DestroyTvm` (confidential) leave pages in `ConfidentialDirty`; applying `PageOp::Scrub` zeroes each page via `PageHardware::zero_page` before marking it `ConfidentialUnassigned` for assignment or reclaim.
+Page handlers call `PageTable::apply` to check ownership, fence domains, and per-page epochs atomically and drive the paired `PageHardware` callbacks; see [architecture.md](architecture.md) Section 8.2. `CompleteConversion`, `TvmRemovePages` (confidential), and `DestroyTvm` (confidential) leave pages in `ConfidentialDirty`; applying `PageOp::Scrub` zeroes each page via `PageHardware::zero_page` before marking it `ConfidentialUnassigned` for assignment or reclaim.
 
 ## COVI (EID `0x434F5649`)
 

@@ -42,7 +42,7 @@ const TRACKED_PAGES: usize = 32;
 const GUEST_PAGES: usize = 16;
 
 /// Shared page table for the single-hart example. Multi-hart integrations use
-/// `Arc<Mutex<...>>` or a spinlock with local interrupts masked.
+/// `Arc<Mutex<...>>` or a spinlock with local interrupts masked (docs/architecture.md, Section 9.4).
 pub type SharedPages = Rc<RefCell<PageTable<'static, 2, FixedPageEpochStore<16>>>>;
 
 /// Host memory window that counts host reads for fail-closed tests.

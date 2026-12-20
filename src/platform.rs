@@ -22,7 +22,8 @@ const _: () = assert!(crate::abi::TvmCreateParams::SIZE <= MAX_WIRE_SIZE);
 /// [`crate::abi::Error::InvalidAddress`] unless every page is host RAM.
 /// Fixed-window test mocks and static-partitioning (DM3) deployments whose
 /// confidential memory is fixed at boot may instead validate against a
-/// fixed host-RAM range; see the `HostMemory` contract.
+/// fixed host-RAM range; see the `HostMemory` contract in Section 9.6 of
+/// `docs/architecture.md`.
 pub trait HostMemory {
     /// Copies `dst.len()` bytes from host physical address `addr`.
     fn read_host(&mut self, addr: HostPhysAddr, dst: &mut [u8]) -> Result<()>;
